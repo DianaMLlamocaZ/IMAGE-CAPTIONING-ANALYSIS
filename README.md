@@ -202,6 +202,13 @@ A continuación, se describe cada componente detalladamente:
 
 ### <ins>4.2) MODELO 2 - MERGE ARCHITECTURE</ins>
 
+- **Encoder:**
+  - Utiliza dos *encoders* individuales para ambos tipos de datos:
+    - Imagen: *Inception V3*,  Texto: *GRU*
+
+- **Decoder:**
+  - Suma ambos *embeddings* (imagen y texto) y genera el *caption*
+  
 
 ----
 
