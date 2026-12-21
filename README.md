@@ -213,8 +213,29 @@ A continuación, se describe cada componente detalladamente:
 #### <ins>4.2.1) ENCODERS</ins>
 - **Imagen:** Utiliza las mismas configuraciones del [*encoder* del modelo 1](#411-encoder).
 
+- **Texto:**
+  - **Embedding Layer:**
+    - Convierte la secuencia de ID *tokens* a una secuencia de *embeddings*.
+  - **GRU:**
+    - Procesa la secuencia de *embeddings* y genera un vector de contexto.
+  - **Linear Projection:**
+    - Proyecta el vector de contexto a una dimensión de igual tamaño que el *image embedding*, definido con un valor de 256.
+
+
 #### <ins>4.2.2) DECODER</ins>
 
+##### <ins>4.2.2.1)CAPAS</ins>
+- **Multimodal Layer:**
+  - En cada *timestep* se suman los *embeddings* de imagen y texto, y se proyectan a un espacio latente multimodal de 128 dimensiones
+
+- **Classification Layer:**
+  - Toma el *embedding* multimodal y lo utiliza para predecir la siguiente palabra del *caption*.
+  
+
+
+###
+  
+- 
 
 ----
 
