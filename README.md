@@ -104,7 +104,7 @@ El preprocesamiento de *captions* comprende las etapas de normalización de text
 
 ## 4) <ins>ARQUITECTURA</ins>
 
-### 4.1) MODELO 1 - INJECT ARCHITECTURE
+### <ins>4.1) MODELO 1 - INJECT ARCHITECTURE</ins>
 
 - **Encoder**:
     - Utiliza el modelo *Inception V3*, como extractor de características, para generar el *embedding* de la imagen.<br>
@@ -197,6 +197,11 @@ A continuación, se describe cada componente detalladamente:
 <div align="center">
   <img src="./Images/DecoderCaptions.jpg">
 </div>
+
+----
+
+### <ins>4.2) MODELO 2 - MERGE ARCHITECTURE</ins>
+
 
 ----
 
