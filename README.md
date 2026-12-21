@@ -103,7 +103,8 @@ El preprocesamiento de *captions* comprende las etapas de normalización de text
 ----
 
 ## 4) <ins>ARQUITECTURA</ins>
-La arquitectura del modelo consta de los siguientes componentes:<br>
+
+### MODELO 1 - INJECT ARCHITECTURE
 
 - **Encoder**:
     - Utiliza el modelo *Inception V3*, como extractor de características, para generar el *embedding* de la imagen.<br>
