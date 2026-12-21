@@ -232,11 +232,11 @@ A continuación, se describe cada componente detalladamente:
   - Toma el *embedding* multimodal y lo utiliza para predecir la siguiente palabra del *caption*.
   
 <p align="center">
-  <sub>Arquitectura conjunta - Merge model</sub>
+  <sub>Arquitectura conjunta - Merge model (encoders,decoder)</sub>
 </p>
 
 <p align="center">
-  <img src="./Images/ArchitectureMerge.JPG">
+  <img src="./Images/ArchitectureMerge.JPG" width=400>
 </p>
 
 ###
