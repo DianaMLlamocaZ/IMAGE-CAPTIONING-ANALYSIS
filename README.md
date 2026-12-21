@@ -512,7 +512,7 @@ Con la finalidad de identificar si la arquitectura del modelo impacta en el rend
 ### 12.1) <ins>HIPERPARÁMETROS</ins>
 <div align="center">
 
-| **Hiperparámetros**   | **Modelo inicial** | **Modelo 2** |
+| **Hiperparámetros**   | **Modelo inicial (Inject Arch.)** | **Modelo 2 (Inject Arch.)** |
 |-----------------------|--------------------|--------------|
 | embed_img_size        | 256                | 256          |
 | embed_caption_size    | 256                | 256          |
