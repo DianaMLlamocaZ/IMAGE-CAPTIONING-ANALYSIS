@@ -224,12 +224,12 @@ A continuación, se describe cada componente detalladamente:
 
 #### <ins>4.2.2) DECODER</ins>
 
-##### <ins>4.2.2.1)CAPAS</ins>
+##### <ins>4.2.2.1) CAPAS</ins>
 - **Multimodal Layer:**
   - En cada *timestep* se suman los *embeddings* de imagen y texto, y se proyectan a un espacio latente multimodal de 128 dimensiones
 
 - **Classification Layer:**
-  - Toma el *embedding* multimodal y lo utiliza para predecir la siguiente palabra del *caption*.
+  - Toma el *embedding* multimodal y lo utiliza para predecir la siguiente palabra del *caption* a generarse.
   
 <p align="center">
   <sub>Arquitectura conjunta - Merge model (encoders,decoder)</sub>
