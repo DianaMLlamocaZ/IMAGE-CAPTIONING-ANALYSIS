@@ -240,7 +240,9 @@ A continuación, se describe cada componente detalladamente:
 </p>
 
 #### <ins>4.2.2.2) FLUJO DE GENERACIÓN DE CAPTIONS*
-  - A diferencia del modelo 1 (*inject architecture*), en el modelo actual se procesa, de manera individual, cada tipo de dato (imagen y texto); es decir, utiliza dos *encoders*. El *decoder*, en cambio, proyecta el *embedding* suma resultante a un espacio latente de 128 dimensiones, que se utiliza, posteriormente, en la generación del *caption*:
+  - A diferencia del modelo 1 (*inject architecture*), en el modelo actual se procesa, de manera individual, cada tipo de dato (imagen y texto); es decir, utiliza dos *encoders*.
+  - El *decoder*, en cambio, proyecta el *embedding* suma resultante a un espacio latente de 128 dimensiones, que se utiliza, posteriormente, en la generación del *caption*
+  - A continuación, se muestra el diagrama de generación de *captions* del modelo actual:
     
 <p align="center">
   <sub>Generación de captions - Merge model (encoders, decoder)</sub>
