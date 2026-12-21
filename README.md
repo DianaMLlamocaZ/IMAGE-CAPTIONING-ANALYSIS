@@ -204,7 +204,8 @@ A continuación, se describe cada componente detalladamente:
 
 - **Encoder:**
   - Utiliza dos *encoders* individuales para ambos tipos de datos:
-    - Imagen: *Inception V3*,  Texto: *GRU*
+    - Imagen: *Inception V3*
+    - Texto: *GRU*
 
 - **Decoder:**
   - Suma ambos *embeddings* (imagen y texto) y genera el *caption*
