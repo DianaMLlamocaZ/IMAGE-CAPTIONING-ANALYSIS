@@ -235,7 +235,6 @@ A continuación, se describe cada componente detalladamente:
 
 ###
   
-- 
 
 ----
 
