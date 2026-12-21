@@ -104,7 +104,7 @@ El preprocesamiento de *captions* comprende las etapas de normalización de text
 
 ## 4) <ins>ARQUITECTURA</ins>
 
-### MODELO 1 - INJECT ARCHITECTURE
+### 4.1) MODELO 1 - INJECT ARCHITECTURE
 
 - **Encoder**:
     - Utiliza el modelo *Inception V3*, como extractor de características, para generar el *embedding* de la imagen.<br>
@@ -113,7 +113,7 @@ El preprocesamiento de *captions* comprende las etapas de normalización de text
 
 A continuación, se describe cada componente detalladamente: 
 
-### <ins>4.1) ENCODER</ins>
+#### <ins>4.1.1) ENCODER</ins>
 - Primero, se congelan todas las capas del modelo *Inception V3*, ya que se utiliza únicamente como *feature extractor* para generar los *embeddings* de las imágenes.
   
 - Se remueve la última capa de clasificación del modelo, y se cambia por una *Identity Layer* que mantiene las 2048 dimensiones resultantes de la transformación de la capa anterior.
@@ -132,8 +132,8 @@ A continuación, se describe cada componente detalladamente:
 
 ====
 
-### <ins>4.2) DECODER</ins>
-#### <ins>4.2.1) CAPAS:</ins>
+#### <ins>4.1.2) DECODER</ins>
+##### <ins>4.1.2.1) CAPAS:</ins>
 - ***Embedding Layer***:
     - **Función:** Convertir el tensor de secuencia de *ID tokens* a tensores de secuencia de *embeddings*.
       
@@ -174,7 +174,7 @@ A continuación, se describe cada componente detalladamente:
 </div>
 
 
-#### <ins>4.2.2) FLUJO DE GENERACIÓN DE *CAPTIONS*:</ins>
+##### <ins>4.1.2.2) FLUJO DE GENERACIÓN DE *CAPTIONS*:</ins>
 - **Dinámica temporal ('n' pasos)**:
     - Para cada *caption*, el proceso se ejecuta mediante un bucle iterativo de 'n' pasos, donde 'n' representa la cantidad de pasos definidos en la inferencia, o la longitud máxima entre todos los *captions* si se utiliza procesamiento en *batches* para el entrenamiento.
  
