@@ -236,7 +236,7 @@ A continuación, se describe cada componente detalladamente:
 </p>
 
 <p align="center">
-  <img src="./Images/ArchitectureMerge.JPG" width=400>
+  <img src="./Images/ArchitectureMerge.JPG" width=600>
 </p>
 
 ###
