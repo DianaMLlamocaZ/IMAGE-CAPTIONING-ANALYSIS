@@ -209,7 +209,12 @@ A continuación, se describe cada componente detalladamente:
 
 - **Decoder:**
   - Suma ambos *embeddings* (imagen y texto) y genera el *caption*
-  
+
+#### <ins>4.2.1) ENCODER</ins>
+
+
+#### <ins>4.2.2) DECODER</ins>
+
 
 ----
 
