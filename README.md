@@ -405,7 +405,7 @@ De esta manera, al normalizar la probabilidad conjunta por la longitud de la sec
 ----
 
 ## 10) <ins>MODELO ENTRENADO INICIAL</ins>
-- Inicialmente, se entrenó el modelo con los siguientes hiperparámetros:
+- Inicialmente, se entrenó el modelo de *inject architecture* con los siguientes hiperparámetros:
 
 <div align="center">
   
