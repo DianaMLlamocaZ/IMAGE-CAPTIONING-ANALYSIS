@@ -526,7 +526,7 @@ Con la finalidad de identificar si la arquitectura del modelo impacta en el rend
 
 <div align="center">
 
-| **Hiperparámetros**   | **Modelo (Merge Arch.)** |
+| **Hiperparámetros**   | **Merge Modelo (Merge Arch.)** |
 |-----------------------|--------------------|
 | embed_img_size        | 256                |
 | embed_text_size       | 512                |
@@ -548,23 +548,23 @@ Con la finalidad de identificar si la arquitectura del modelo impacta en el rend
 
 <div align="center">
   
-| Estrategia de decodificación           | Métrica BLEU | Modelo inicial | Modelo 2 |
-|----------------------------------------|--------------|----------------|----------|
-| *Greedy Search*                        | BLEU-1       | 0.4185         | 0.4949   |
-| *Greedy Search*                        | BLEU-2       | 0.2577         | 0.3163   |
-| *Greedy Search*                        | BLEU-3       | 0.1553         | 0.1975   |
-| *Greedy Search*                        | BLEU-4       | 0.0946         | 0.1233   |
-| *Vanilla Beam Search* (*beam width*=4) | BLEU-1       | 0.4642         | 0.5343   |
-| *Vanilla Beam Search* (*beam width*=4) | BLEU-2       | 0.2784         | 0.3457   |
-| *Vanilla Beam Search* (*beam width*=4) | BLEU-3       | 0.1740         | 0.2227   |
-| *Vanilla Beam Search* (*beam width*=4) | BLEU-4       | 0.1111         | 0.1445   |
+| Estrategia de decodificación           | Métrica BLEU | Modelo inicial | Modelo 2 | Merge Modelo (Merge Arch.) |
+|----------------------------------------|--------------|----------------|----------|---------------------|
+| *Greedy Search*                        | BLEU-1       | 0.4185         | 0.4949   | 0.5015              |
+| *Greedy Search*                        | BLEU-2       | 0.2577         | 0.3163   | 0.3192              |
+| *Greedy Search*                        | BLEU-3       | 0.1553         | 0.1975   | 0.1931              |
+| *Greedy Search*                        | BLEU-4       | 0.0946         | 0.1233   | **                  |
+| *Vanilla Beam Search* (*beam width*=4) | BLEU-1       | 0.4642         | 0.5343   | 0.5191              |
+| *Vanilla Beam Search* (*beam width*=4) | BLEU-2       | 0.2784         | 0.3457   | 0.3343              |
+| *Vanilla Beam Search* (*beam width*=4) | BLEU-3       | 0.1740         | 0.2227   | 0.2118              |
+| *Vanilla Beam Search* (*beam width*=4) | BLEU-4       | 0.1111         | 0.1445   | **                  |
 
 </div>
 
 - **Resultados:**
   - El "modelo 2" tuvo mejor rendimiento que el modelo inicial.
   - Aumentar las dimensiones del *hidden state* permitió mayor rendimiento general. 
-
+  - El modelo con *merge architecture* presentó mayor rendimiento que el modelo inicial, pero similar al modelo 2.
 
 > **NOTA:**
 > Para la evaluación de las *captions* generadas mediante el algoritmo *Vanilla Beam Search*, se seleccionó la secuencia generada con mayor probabilidad conjunta para cada imagen y se evaluó el desempeño global sobre todo el *dataset* de validación.
@@ -576,17 +576,17 @@ Con la finalidad de identificar si la arquitectura del modelo impacta en el rend
 
 <div align="center">
   
-| Estrategia de decodificación           | Métrica SELF - BLEU SCORE | Modelo inicial | Modelo 2 |
-|----------------------------------------|---------------------------|----------------|----------|
-| *Vanilla Beam Search* (*beam width*=4) | SELF BLEU-1               | 0.8845         | 0.8704   |
-| *Vanilla Beam Search* (*beam width*=4) | SELF BLEU-2               | 0.8618         | 0.8395   |
-| *Vanilla Beam Search* (*beam width*=4) | SELF BLEU-3               | 0.8385         | 0.8145   |
-| *Vanilla Beam Search* (*beam width*=4) | SELF BLEU-4               | 0.8152         | 0.7873   |
+| Estrategia de decodificación           | Métrica SELF - BLEU SCORE | Modelo inicial | Modelo 2 | Merge Modelo (Merge Arch.)  |
+|----------------------------------------|---------------------------|----------------|----------|-----------------------------|
+| *Vanilla Beam Search* (*beam width*=4) | SELF BLEU-1               | 0.8845         | 0.8704   | 0.8909                      |
+| *Vanilla Beam Search* (*beam width*=4) | SELF BLEU-2               | 0.8618         | 0.8395   | 0.8649                      |
+| *Vanilla Beam Search* (*beam width*=4) | SELF BLEU-3               | 0.8385         | 0.8145   | 0.8438                      |
+| *Vanilla Beam Search* (*beam width*=4) | SELF BLEU-4               | 0.8152         | 0.7873   | **                          |
 
 </div>
 
 - **Resultados:**
-  - El "modelo 2" obtuvo mayor diversidad en los *captions* generados, sobre el *dataset* de validación, que el modelo inicial.
+  - El "modelo 2" obtuvo mayor diversidad en los *captions* generados, sobre el *dataset* de validación, que el modelo inicial y el *merge model*.
 
 > **NOTA:** Mientras más cercano a 0 sea el valor de la métrica *Self BLEU-Score*, más diversos son los *captions* generados sobre cada imagen en el *dataset* de validación. 
 
@@ -754,6 +754,22 @@ Con la finalidad de interpretar los resultados obtenidos e identificar qué enfo
 | l_r_img_model         | 1e-5               | 1e-5         |
 | l_r_dec_model         | 5e-4               | 5e-4         |
 | Early Stopping        | Sí                 | Sí           |
+
+</div>
+
+<div align="center">
+
+| **Hiperparámetros**   | **Merge Modelo (Merge Arch.)** |
+|-----------------------|--------------------|
+| embed_img_size        | 256                |
+| embed_text_size       | 512                |
+| hidden_size (GRU)     | 128                |
+| shape_img_proj        | 256                |
+| comb_mult_proj        | 128                |
+| num_layers (GRU)      | 1                  |
+| l_r_img_model         | 1e-5               | 
+| l_r_dec_model         | 5e-4               |
+| Early Stopping        | Sí                 |
 
 </div>
 
