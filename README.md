@@ -282,18 +282,22 @@ Se utiliza la clase *DataLoader* de PyTorch para permitir el entrenamiento media
 ----
 
 ## 7) <ins>ENTRENAMIENTO</ins>
-El entrenamiento optimiza conjuntamente los parámetros del *Encoder* y *Decoder*, a través del mismo *optimizer*, cada uno con un *learning rate* individual.
+El entrenamiento optimiza conjuntamente los parámetros de ambos modelos.
 
 #### 7.1) <ins>ESTRATEGIA DE SECUENCIA Y TEACHER FORCING:</ins>
-- **Embedding visual (t=0):**
-    - Al inicio del bucle iterativo, el tensor de la imagen se concatena como el primer elemento de la secuencia de entrada (dim=1), estableciendo el contexto visual como primer paso (*step*) en la *GRU Layer*.
 
+- ***Timestep* (t=0):**
+  - Modelo 1 - Inject Architecture:
+    - Al inicio del bucle iterativo, el tensor de la imagen se concatena como el primer elemento de la secuencia de entrada (dim=1), estableciendo el contexto visual como primer paso (*step*) en la *GRU Layer*.
+  - Modelo 2 - Merge Architecture:
+    - Se procesa el tensor de la imagen y el token inicial *(<start_token>)* en el primer paso, generando 2 *embeddings* individuales. Posteriormente, el vector suma resultante se proyecta a un espacio latente de 128 dimensiones para generar el *caption*, y así, sucesivamente, para cada *timestep*.
+    
 - **Implementación de *teacher forcing*:**
     - Durante la fase de entrenamiento, el modelo no utiliza sus propias predicciones anteriores como entrada para el siguiente paso. En cambio, se utiliza la estrategia *teacher forcing* para utilizar directamente los *embeddings* del *caption* real en cada paso del bucle para estabilizar el aprendizaje y convergencia.
  
 - **Criterio de terminación:**
     - El bucle se ejecuta durante '*seq_length-1*' pasos. Esto evita que el *token* *'\<end_seq>'* se procese como *input* para generar un paso posterior, permitiendo que el *decoder* aprenda a predecir cuándo finalizar la generación del *caption*.
-
+  
 
 #### 7.2) <ins>FUNCIÓN DE PÉRDIDA Y PADDING:</ins>
 - **Cálculo de logits:**
