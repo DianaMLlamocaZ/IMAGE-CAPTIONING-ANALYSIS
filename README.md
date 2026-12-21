@@ -757,22 +757,6 @@ Con la finalidad de interpretar los resultados obtenidos e identificar qué enfo
 
 </div>
 
-<div align="center">
-
-| **Hiperparámetros**   | **Merge Modelo (Merge Arch.)** |
-|-----------------------|--------------------|
-| embed_img_size        | 256                |
-| embed_text_size       | 512                |
-| hidden_size (GRU)     | 128                |
-| shape_img_proj        | 256                |
-| comb_mult_proj        | 128                |
-| num_layers (GRU)      | 1                  |
-| l_r_img_model         | 1e-5               | 
-| l_r_dec_model         | 5e-4               |
-| Early Stopping        | Sí                 |
-
-</div>
-
 ====
 
 ### 14.2) <ins>RENDIMIENTO GENERAL</ins>
