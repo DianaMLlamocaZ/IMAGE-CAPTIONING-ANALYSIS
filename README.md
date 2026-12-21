@@ -524,6 +524,22 @@ Con la finalidad de identificar si la arquitectura del modelo impacta en el rend
 
 </div>
 
+<div align="center">
+
+| **Hiperparámetros**   | **Modelo (Merge Arch.)** |
+|-----------------------|--------------------|
+| embed_img_size        | 256                |
+| embed_text_size       | 512                |
+| hidden_size (GRU)     | 128                |
+| shape_img_proj        | 256                |
+| comb_mult_proj        | 128                |
+| num_layers (GRU)      | 1                  |
+| l_r_img_model         | 1e-5               | 
+| l_r_dec_model         | 5e-4               |
+| Early Stopping        | Sí                 |
+
+</div>
+
 ### 12.2) <ins>EVALUACIÓN</ins>
 
 #### 12.2.1) <ins>RENDIMIENTO GENERAL</ins>
