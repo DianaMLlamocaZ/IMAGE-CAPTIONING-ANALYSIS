@@ -1,10 +1,14 @@
 # IMAGE CAPTIONING - ANALYSIS
 
 ## 1) <ins>DESCRIPCIÓN</ins>
-En este repositorio, implementé un modelo de *Image Captioning* utilizando *Inception V3* como extractor de características (*encoder*), y un *decoder model* que consta de una capa de *Embeddings*, seguida de una *GRU layer* y una capa de clasificación con las palabras del vocabulario, empleando PyTorch.
+En este repositorio, implementé dos modelos de *Image Captioning* utilizando *Inception V3* como extractor de características en PyTorch.
+- El "modelo 1" utiliza un *encoder model* como extractor de características visuales de la imagen generando el *image embedding*, y un *decoder model* que toma ese *embedding* visual como paso inicial para generar el *caption* **(Inject architecture)**.
+  
+- El "modelo 2", en cambio, emplea dos *encoder models* para procesar cada tipo de dato de manera independiente: utiliza el modelo *InceptionV3* para procesar la imagen y generar el *image embedding*, y una *GRU* de procesamiento de texto que produce el *sentence embedding*. Asimismo, el decoder suma ambos *embeddings* y utiliza el vector resultante para generar el *caption* **(Merge architecture)**.   
+
 
 El objetivo de la implementación se enfoca en evaluar y comparar dos enfoques sobre la generación de captions:
-- 1\) La modificación de hiperparámetros de la arquitectura conjunta (Encoder-Decoder).
+- 1\) El impacto de la modificación de hiperparámetros y el diseño de la arquitectura del modelo.
 - 2\) El análisis del efecto de la frecuencia de palabras y su aplicación mediante Class Weights.
   
 Además, utilicé estrategias de *decoding* como *Greedy Approach*, *Vanilla Beam Search* con normalización por longitud y *Diverse Beam Search*, evaluadas a través de la métrica *BLEU Score*.
