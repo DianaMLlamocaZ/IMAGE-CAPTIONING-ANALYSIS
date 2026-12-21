@@ -231,7 +231,13 @@ A continuación, se describe cada componente detalladamente:
 - **Classification Layer:**
   - Toma el *embedding* multimodal y lo utiliza para predecir la siguiente palabra del *caption*.
   
+<p align="center">
+  <sub>Arquitectura conjunta - Merge model</sub>
+</p>
 
+<p align="center">
+  <img src="./Images/ArchitectureMerge.JPG">
+</p>
 
 ###
   
