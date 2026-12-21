@@ -232,15 +232,23 @@ A continuación, se describe cada componente detalladamente:
   - Toma el *embedding* multimodal y lo utiliza para predecir la siguiente palabra del *caption* a generarse.
   
 <p align="center">
-  <sub>Arquitectura conjunta - Merge model (encoders,decoder)</sub>
+  <sub>Arquitectura conjunta - Merge model (encoders, decoder)</sub>
 </p>
 
 <p align="center">
   <img src="./Images/ArchitectureMerge.JPG" width=600>
 </p>
 
-###
-  
+#### <ins>4.2.2.2) FLUJO DE GENERACIÓN DE CAPTIONS*
+  - A diferencia del modelo 1 (*inject architecture*), en el modelo actual se procesa, de manera individual, cada tipo de dato (imagen y texto); es decir, utiliza dos *encoders*. El *decoder*, en cambio, proyecta el *embedding* suma resultante a un espacio latente de 128 dimensiones, que se utiliza, posteriormente, en la generación del *caption*:
+    
+<p align="center">
+  <sub>Generación de captions - Merge model (encoders, decoder)</sub>
+</p>
+
+<div align="center">
+  <img src="./Images/Timesteps_MergeArchitecture.JPG" width=600>
+</div>
 
 ----
 
