@@ -2,9 +2,11 @@
 
 ## 1) <ins>DESCRIPCIÓN</ins>
 En este repositorio, implementé dos modelos de *Image Captioning* utilizando *Inception V3* como extractor de características en PyTorch.
-- El "modelo 1" utiliza un *encoder model* como extractor de características visuales de la imagen generando el *image embedding*, y un *decoder model* que toma ese *embedding* visual como paso inicial para generar el *caption* **(Inject architecture)**.
+- El "modelo 1" **(inject architecture)** utiliza un *encoder model* como extractor de características visuales de la imagen generando el *image embedding*, y un *decoder model* que toma ese *embedding* visual como paso inicial para generar el *caption*.
   
-- El "modelo 2", en cambio, emplea dos *encoder models* para procesar cada tipo de dato de manera independiente: utiliza el modelo *InceptionV3* para procesar la imagen y generar el *image embedding*, y una *GRU* de procesamiento de texto que produce el *sentence embedding*. Asimismo, el decoder suma ambos *embeddings* y utiliza el vector resultante para generar el *caption* **(Merge architecture)**.   
+- El "modelo 2" **(merge architecture)**, en cambio, emplea dos *encoder models* para procesar cada tipo de dato de manera independiente:
+    - Utiliza el modelo *InceptionV3* para procesar la imagen y generar el *image embedding*, y una *GRU* de procesamiento de texto que produce el *sentence embedding*.
+    - El decoder suma ambos *embeddings* y utiliza el vector resultante para generar el *caption*.   
 
 
 El objetivo de la implementación se enfoca en evaluar y comparar dos enfoques sobre la generación de captions:
